@@ -26,7 +26,7 @@ def generate_ecg(bpm=60, duration=5, sampling_rate=500):
     
     return t, ecg_signal
 
-def plot_ecg(bpm=60, duration=5):
+def plot_ecg(bpm=60, duration=5, save=False, filename="ecg_output.png"):
     t, ecg = generate_ecg(bpm=bpm, duration=duration)
     plt.figure(figsize=(12, 4))
     plt.plot(t, ecg, color='crimson')
@@ -34,7 +34,11 @@ def plot_ecg(bpm=60, duration=5):
     plt.xlabel("Time (s)")
     plt.ylabel("Amplitude (mV)")
     plt.grid(True)
+    
+    if save:
+        plt.savefig(filename, dpi=150, bbox_inches='tight')
+        print(f"ECG plot saved as {filename}")
+    
     plt.show()
-
-if __name__ == "__main__":
-    plot_ecg(bpm=75, duration=5)
+    if __name__ == "__main__":
+    plot_ecg(bpm=75, duration=5, save=True, filename="ecg_output.png")
